@@ -1,0 +1,58 @@
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(90deg, #cec9d8, #3ec2fa, #0546665f);
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+}
+
+/* Title on left */
+.title {
+    position: absolute;
+    left: 100px;
+    font-size: 40px;
+    font-weight: bold;
+}
+
+/* Blue Big Container */
+.blue-container {
+    background: #b1b3b4;
+    width: 600px;
+    padding: 60px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* White Form Box */
+.form-box {
+    background: white;
+    width: 100%;
+    padding: 40px;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+/* Inputs */
+.form-box input {
+    padding: 10px;
+    border: 1px solid #ccc;
+}
+
+/* Button */
+.form-box button {
+    background: #32b8e5;
+    color: white;
+    border: none;
+    padding: 12px;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+.form-box button:hover {
+    background: #2499c2;
+}

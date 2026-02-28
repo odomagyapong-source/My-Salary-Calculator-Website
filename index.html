@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Salary Calculator</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+
+
+<div class="blue-container">
+
+    <div class="form-box">
+
+        <label>Enter Gross Salary</label>
+        <input type="text">
+
+        <label>SSNIT (5.5%)</label>
+        <input type="text" readonly>
+
+        <label>Tax (PAYE)</label>
+        <input type="text" readonly>
+
+        <label>Net Salary</label>
+        <input type="text" readonly>
+
+        <button onclick="SalaryCalculator()">Calculate</button>
+
+    </div>
+
+</div>
+
+
+<script>
+function SalaryCalculator(){
+
+let salary = parseFloat(document.getElementById("salary").value);
+if(isNaN(salary)) return;
+
+let ssnit = salary * (5.5/100);
+document.getElementById("SSNIT").value = ssnit.toFixed(2);
+
+let income = salary - ssnit;
+let tax = 0;
+let taxableIncome = income - 490;
+
+if(taxableIncome < 0){
+    taxableIncome = 0;
+}
+
+// 5%
+if(taxableIncome > 0){
+    let part = Math.min(taxableIncome, 110);
+    tax += part * 0.05;
+    taxableIncome -= part;
+}
+
+// 10%
+if(taxableIncome > 0){
+    let part = Math.min(taxableIncome, 130);
+    tax += part * 0.10;
+    taxableIncome -= part;
+}
+
+// 17.5%
+if(taxableIncome > 0){
+    let part = Math.min(taxableIncome, 3166.67);
+    tax += part * 0.175;
+    taxableIncome -= part;
+}
+
+// 25%
+if(taxableIncome > 0){
+    let part = Math.min(taxableIncome, 16000);
+    tax += part * 0.25;
+    taxableIncome -= part;
+}
+
+// 30%
+if(taxableIncome > 0){
+    let part = Math.min(taxableIncome, 30000);
+    tax += part * 0.30;
+    taxableIncome -= part;
+}
+
+// 35%
+if(taxableIncome > 0){
+    tax += taxableIncome * 0.35;
+}
+
+document.getElementById("Tax").value = tax.toFixed(2);
+
+let netSalary = salary - ssnit - tax;
+document.getElementById("NSalary").value = netSalary.toFixed(2);
+
+}
+</script>
+
+</body>
+</html>
